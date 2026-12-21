@@ -21,18 +21,19 @@ public class QuoteStore {
 
 	private final Counter served;
 
-	private final Counter created;
+	private final Counter added;
 
 	public QuoteStore(MeterRegistry registry) {
 		served = registry.counter("quotes.served");
-		created = registry.counter("quotes.created");
+		// Not "quotes.created": Prometheus reserves the _created suffix and would rename it to quotes_total.
+		added = registry.counter("quotes.added");
 		registry.gaugeMapSize("quotes.stored", Tags.empty(), quotes);
 		seed();
 	}
 
 	public Quote add(String text, String author) {
 		Quote quote = save(text, author);
-		created.increment();
+		added.increment();
 		return quote;
 	}
 

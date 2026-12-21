@@ -56,7 +56,7 @@ class QuoteStoreTest {
 		store.add("t", "a");
 
 		assertThat(registry.get("quotes.served").counter().count()).isEqualTo(1.0);
-		assertThat(registry.get("quotes.created").counter().count()).isEqualTo(1.0);
+		assertThat(registry.get("quotes.added").counter().count()).isEqualTo(1.0);
 		assertThat(registry.get("quotes.stored").gauge().value()).isEqualTo(11.0);
 	}
 
