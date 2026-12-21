@@ -1,0 +1,48 @@
+// 1. Find the containers of this compose project (not every container on the machine)
+discovery.docker "containers" {
+	host = "unix:///var/run/docker.sock"
+
+	filter {
+		name   = "label"
+		values = ["com.docker.compose.project=quote-api"]
+	}
+}
+
+// 2. "/quote-api" -> container="quote-api"
+discovery.relabel "containers" {
+	targets = []
+
+	rule {
+		source_labels = ["__meta_docker_container_name"]
+		regex         = "/(.*)"
+		target_label  = "container"
+	}
+}
+
+// 3. Read their stdout/stderr
+loki.source.docker "containers" {
+	host          = "unix:///var/run/docker.sock"
+	targets       = discovery.docker.containers.targets
+	relabel_rules = discovery.relabel.containers.rules
+	forward_to    = [loki.process.level.receiver]
+}
+
+// 4. Turn the JSON "level" field into a Loki label, so logs can be filtered by level
+loki.process "level" {
+	stage.json {
+		expressions = {level = "level"}
+	}
+
+	stage.labels {
+		values = {level = ""}
+	}
+
+	forward_to = [loki.write.loki.receiver]
+}
+
+// 5. Send everything to Loki
+loki.write "loki" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}

@@ -92,6 +92,15 @@
           "legendFormat": "heap"
         }
       ]
+    },
+    {
+      "id": 7,
+      "type": "logs",
+      "title": "Application logs",
+      "gridPos": { "x": 0, "y": 23, "w": 24, "h": 10 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "options": { "showTime": true, "wrapLogMessage": true, "sortOrder": "Descending" },
+      "targets": [{ "refId": "A", "expr": "{container=\"quote-api\"}" }]
     }
   ]
 }
