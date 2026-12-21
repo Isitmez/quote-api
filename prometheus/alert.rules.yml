@@ -1,0 +1,15 @@
+groups:
+  - name: quote-api
+    rules:
+      - alert: HighServerErrorRatio
+        expr: |
+          sum(rate(http_server_requests_seconds_count{application="quote-api",status=~"5.."}[5m]))
+            /
+          sum(rate(http_server_requests_seconds_count{application="quote-api",uri!~"/actuator.*"}[5m]))
+            > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Quote API returns too many 5xx responses"
+          description: "{{ $value | humanizePercentage }} of requests failed in the last 5 minutes (threshold 5%)."
