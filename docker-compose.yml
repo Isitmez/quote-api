@@ -1,0 +1,9 @@
+name: quote-api
+
+services:
+  app:
+    build: .
+    image: quote-api:local
+    container_name: quote-api # used as the "container" label in Loki
+    ports: ["8080:8080"]
+    mem_limit: 512m

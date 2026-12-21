@@ -1,0 +1,10 @@
+.git
+target
+.env
+docs
+grafana
+prometheus
+loki
+alloy
+scripts
+.superpowers
