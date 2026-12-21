@@ -45,7 +45,7 @@ ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
 | `name: quote-api` | Fixed project name. Alloy uses it to find only our containers. |
 | `container_name: quote-api` | Fixed container name. It becomes the `container` label in Loki. |
 | `mem_limit: 512m` | The application can never use more than 512 MB. |
-| `ports: ["8080:8080"]` | `computer:container`. Inside the Compose network, services use names instead, for example `app:8080` or `loki:3100`. |
+| `ports: ["127.0.0.1:8080:8080"]` | `address:computer port:container port`. `127.0.0.1` means only this computer can connect, because Prometheus, Loki and Alloy have no login. Inside the Compose network, services use names instead, for example `app:8080` or `loki:3100`. |
 | `./prometheus:/etc/prometheus:ro` | The configuration comes from the repository and is read-only in the container. |
 | `${GRAFANA_ADMIN_PASSWORD:?Copy .env.example to .env}` | The password comes from `.env`, which is not in git. If it is missing, Compose stops with this message instead of starting with an empty password. |
 | `grafana-data:/var/lib/grafana` | A named volume, so Grafana's own data survives a restart. |

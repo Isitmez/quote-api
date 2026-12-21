@@ -76,6 +76,7 @@
       "title": "Quotes stored",
       "gridPos": { "x": 0, "y": 16, "w": 6, "h": 7 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "blue" } }, "overrides": [] },
       "targets": [{ "refId": "A", "expr": "quotes_stored{application=\"quote-api\"}" }]
     },
     {

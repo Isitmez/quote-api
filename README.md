@@ -32,7 +32,7 @@ Stop everything and delete the data: `docker compose down -v`
 **If something does not start**
 
 - `Copy .env.example to .env`: the first command above was skipped.
-- `port is already allocated`: another program uses that port. Stop it, or change the left number in `ports:` in `docker-compose.yml`.
+- `port is already allocated`: another program uses that port. Stop it, or change the first port number after `127.0.0.1:` in `ports:` in `docker-compose.yml`.
 - Grafana rejects a changed password: it is only read on the first start. Run `docker compose down -v` and start again.
 
 ## Endpoints
