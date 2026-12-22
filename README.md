@@ -82,10 +82,3 @@ curl -H 'X-Simulate-Failure: 1' localhost:8080/quotes/random
 ```
 
 Every push to `main` runs [the pipeline](.github/workflows/ci.yml): build → test → package. The last job pushes the image to GitHub Container Registry.
-
-## Documentation
-
-- [Architecture diagram](docs/architecture.md)
-- [Configuration explained](docs/configuration-explained.md)
-- [Why these tools](docs/tool-choices.md)
-- [Screenshots](docs/screenshots/)
