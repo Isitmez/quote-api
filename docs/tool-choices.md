@@ -9,18 +9,18 @@
 
 ## Docker instead of Podman
 
-Podman runs containers without a background service and without root, which is safer by default. Docker was chosen because one Compose file starts all five services the same way on Windows, macOS and Linux, and the GitHub runners already have it installed. Podman would need extra setup for Compose and for Alloy, which reads logs through the Docker socket.
+I chose Docker because I wanted to run everything with a single command. One Compose file starts all five services. Podman can also run containers, and it does not need root, but it would need extra setup for Compose and for Alloy, which reads the logs through the Docker socket.
 
 ## GitHub Actions instead of Jenkins
 
-Jenkins is a server that has to be installed, updated and kept running, and it needs its own access to the repository. GitHub Actions runs next to the code, is free for public repositories, and gives each run a short-lived token that can push to GHCR, so no password has to be stored. Jenkins would be the better choice when builds must stay inside a company network.
+I chose GitHub Actions because I already knew GitHub and did not want to set up an extra server. Jenkins has to be installed on its own server and kept running, while GitHub Actions works directly in the repository.
 
 ## Prometheus and Grafana instead of ELK for metrics
 
-Request counts and response times are numbers over time, and Prometheus is built to store and calculate exactly that (`rate`, `histogram_quantile`). Spring Boot already offers its metrics in the Prometheus format, so no extra agent is needed. ELK can store metrics too, but it is built around searching text and needs far more memory; the assignment recommends 16 GB RAM for it.
+I chose Prometheus and Grafana because they are easy to integrate with Spring Boot and their charts let me follow what is happening in the application. ELK can also show metrics, but it is mainly built for logs and needs more memory.
 
 ## Loki instead of ELK or Graylog
 
-Loki indexes only a few labels (here `container` and `level`) and not every word of every log line, so it runs easily on a laptop. It also appears in the same Grafana as the metrics, so an error peak and its log lines can be seen on one page. ELK and Graylog are stronger for full-text search over very large volumes of logs, which this project does not have.
+I chose Loki because it is light enough for my computer and I can follow the logs in Grafana, next to the metrics. ELK and Graylog are stronger in full-text search, but they need more memory, and this project only needs simple searches and filters.
 
 **Alloy instead of Promtail:** many Loki tutorials still use Promtail to collect logs. Promtail has reached end-of-life, and Grafana Alloy is its official replacement.

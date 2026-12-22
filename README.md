@@ -88,4 +88,4 @@ Every push to `main` runs [the pipeline](.github/workflows/ci.yml): build → te
 - [Architecture diagram](docs/architecture.md)
 - [Configuration explained](docs/configuration-explained.md)
 - [Why these tools](docs/tool-choices.md)
-- [Report outline](docs/report-outline.md)
+- [Screenshots](docs/screenshots/)
