@@ -40,7 +40,7 @@ def send(base_url, path, body, headers):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-url", default="http://localhost:8080")
+    parser.add_argument("--base-url", default="http://127.0.0.1:8080")  # localhost tries IPv6 first: 2 s per request on Windows
     parser.add_argument("--requests", type=int, default=200)
     parser.add_argument("--error-ratio", type=float, default=0.03, help="share of simulated 500 errors")
     parser.add_argument("--delay", type=float, default=0.1, help="seconds between two requests")
